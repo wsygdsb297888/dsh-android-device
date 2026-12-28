@@ -1,0 +1,16 @@
+- insert:
+    - id: dsh-android-device
+      name: dsh-android-device
+      config:
+        adbPath: adb
+        scrcpyServerPath: ''
+        scrcpyPath: ''
+        defaultDevice: ''
+        commandTimeoutMs: 30000
+        maxOutputBytes: 65536
+        logcatDefaultLines: 200
+        maxFps: 0
+        maxSize: 0
+        bitrate: 8000000
+        streamMode: auto
+        artifactDir: ''

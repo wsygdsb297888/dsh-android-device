@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Android device lab",
+    "description": "A read-only real-device debugging console: the AI drives the phone through android_* Agent tools (APK install, app launch, tap/swipe/text/keys/rotate, screenshots, UI tree, logcat, bounded device shell, file push/pull, dark mode/font scale/display density compatibility toggles), and you watch. Click the icon-only phone button in the conversation header (no visible text; the tooltip opens the Android device lab on the right); it opens in the right sidebar while the chat composer stays usable on the left. The panel never sends input itself: a native-resolution scrcpy H.264 live mirror with an adjustable target frame rate (limited by the phone display), connection status and latency, device info (Android version/API/ABI/screen), the foreground app and activity, and a testing activity feed where every AI device operation appears as a summary with error highlighting, screenshot thumbnails, and expandable details. One-click Hide/Show panel lets the mirror fill the space without interrupting the stream. If live streaming fails, the panel falls back to clearly labeled screenshot polling. H.264 decoding uses WebCodecs; non-ASCII text input pastes through the active scrcpy channel and replaces the device clipboard.",
+    "detail": "docs/preview.en.md"
+  }
+}

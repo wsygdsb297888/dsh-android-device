@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*.local
+.env
+.env.*
+# Local DSH test homes / scratch output
+.dsh-test/
+artifacts/
+# Personal UI screenshots kept out of the public repository
+docs/screenshot-*.png

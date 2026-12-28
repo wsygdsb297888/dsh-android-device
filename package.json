@@ -1,0 +1,65 @@
+{
+  "name": "dsh-android-device",
+  "version": "1.0.2",
+  "description": "Android real-device testing tools and a native live scrcpy mirror panel for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "wsygdsb297888",
+  "homepage": "https://github.com/wsygdsb297888/dsh-android-device#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wsygdsb297888/dsh-android-device.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wsygdsb297888/dsh-android-device/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "android",
+    "adb",
+    "scrcpy",
+    "device-testing"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "vendor",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "test"
+  ],
+  "scripts": {
+    "build:client": "tsc src/client.jsx --outDir . --target es2022 --module es2022 --jsx react --allowJs --skipLibCheck --noCheck",
+    "test": "node --test --test-concurrency=1 test/test-core.mjs test/test-stream-fake.mjs test/test-routes.mjs test/test-panel-toggle.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
