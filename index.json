@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Android device lab · dsh-android-device",
+    "zh": "安卓真机观察台（社区索引）"
+  },
+  "plugins": [
+    {
+      "name": "dsh-android-device",
+      "title": {
+        "en": "Android device lab",
+        "zh": "安卓真机观察台"
+      },
+      "description": {
+        "en": "Android real-device tools and a native read-only scrcpy mirror panel for DeepSeek Harness 0.4+",
+        "zh": "面向 DeepSeek Harness 0.4+ 的安卓真机 Agent 工具与原生只读 scrcpy 实时投屏观察台"
+      },
+      "icon": "icon.svg",
+      "author": "wsygdsb297888",
+      "homepage": "https://github.com/wsygdsb297888/dsh-android-device#readme",
+      "repository": {
+        "url": "https://github.com/wsygdsb297888/dsh-android-device"
+      },
+      "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1798471125,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wsygdsb297888/dsh-android-device",
+            "commit": "08442c395fdcdd796b4bd8fdc8ee79127fbbb71d"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
