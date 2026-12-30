@@ -1,12 +1,51 @@
-# dsh-android-device
+# dsh-android-device · 安卓真机观察台
 
-DeepSeek Harness（DSH）`^0.4.0-rc.1` 的安卓真机调试观察台插件：**AI 通过 `android_*` Agent 工具操作真机，人负责观察**。插件把 `adb` 自动化能力与原生 scrcpy 实时投屏、只读观察面板放在同一个包里，零第三方运行时依赖（内置最小 `zod` 运行时）。
+> 在 DeepSeek Harness 里让 AI 直接操作你的安卓手机做真机测试，你坐在电脑前实时看它操作。
 
-- **定位**：只读观察台——实时画面 + 设备/应用状态 + AI 操作信息流；所有对设备的操作都由 AI 通过 `android_*` Agent 工具完成，面板上没有手动操作按钮。
-- **入口**：对话头部工具栏的手机图标按钮（无文字，提示与 `aria-label` 为「在右侧打开安卓真机」），或右侧边栏指南页的「安卓真机」。面板以右侧边栏标签打开，左侧对话与输入框保持可用。
-- **面板内容**：连接状态（通道、分辨率、显示/主机帧率、延迟、设备名、回退原因）、设备信息（型号/系统/Android/API/ABI/屏幕）、当前前台应用与 Activity、测试活动流（每次 `android_*` 调用的摘要、错误高亮、截图缩略图、懒加载详情）。画面顶部提供目标帧率（自动/30/60/90/120 fps）、缩放与隐藏/显示面板。
-- **投屏**：优先使用本机 QtScrcpy 4.2.1 自带的 `scrcpy-server`（4.1 协议）+ `adb`，Host 通过 DSH `webServer.registerUpgrade` WebSocket 转发 H.264，Client 使用 WebCodecs 解码到 canvas（`desynchronized`、优先硬件解码、`optimizeForLatency`）；失败时明确回退到截图轮询。
-- **Agent 工具**：`android_list_devices`、`android_install_apk`、`android_launch_app`、`android_tap`、`android_swipe`、`android_input_text`、`android_press_key`、`android_rotate`、`android_screenshot`、`android_get_ui_tree`、`android_logcat`、`android_run_shell`、`android_push_file` / `android_pull_file`、`android_compat_set` / `android_compat_reset`（深色模式 / 字体缩放 / 显示密度，可一键恢复）。
+`dsh-android-device` 是一个 DeepSeek Harness（DSH `^0.4.0-rc.1`）插件。装上后，AI 不只会在电脑上写代码，还能通过 USB 连接的真机完成安装 App、点按滑动、输入文字、截图、读取界面控件树、抓日志等操作；DSH 右侧边栏会同时显示实时手机画面和 AI 的每一步操作记录，方便你随时观察和确认。
+
+**English:** A DeepSeek Harness plugin that lets the AI drive a USB-connected Android phone (install apps, launch, tap, swipe, type, screenshot, inspect the UI hierarchy and logcat) while you watch a live read-only mirror and every action in DSH's right sidebar.
+
+## 它能帮你做什么
+
+不用自己拿着手机点来点去，直接在对话里跟 AI 说就行，例如：
+
+- “把 `app-debug.apk` 装到手机上并打开，点进设置页确认开关生效”
+- “帮我跑一遍这个页面的真机冒烟测试：登录、进首页、截图，再把报错日志抓出来”
+- “看看现在手机屏幕上有什么控件，为什么这个按钮点不动”
+- “把手机上的这张截图/日志文件拉到电脑项目目录里”
+- “临时把手机字体调大、切到深色模式看看有没有布局问题，测完恢复”
+
+这些能力通过 **16 个 `android_*` Agent 工具**提供给 AI：
+
+| 你想做的事 | AI 可调用的能力 |
+| --- | --- |
+| 看设备、装应用、开应用 | 列出在线设备、安装 APK、按包名启动 App |
+| 像人一样操作手机 | 点击、滑动、输入文字（支持中文粘贴）、按返回/Home/电源等按键、旋转屏幕 |
+| 看结果、查问题 | 截图、获取当前界面的 UI 控件树、读取 logcat 日志、执行 adb shell 命令 |
+| 传文件、做界面兼容测试 | 电脑↔手机 push/pull 文件；临时切换深色模式、字体缩放、显示密度并一键恢复 |
+
+完整参数见 [Agent 工具与 RPC 文档](docs/DETAIL.md)。
+
+## 你在界面上能看到什么
+
+- **右侧边栏原生面板**：点对话头部的手机图标（或右侧边栏指南页的「安卓真机」），在当前对话右侧打开观察台，左侧聊天和输入框照常使用。
+- **实时只读投屏**：电脑上直接看手机当前画面。优先走 scrcpy H.264 低延迟视频流，设备不满足条件时自动回退截图轮询；面板支持调整目标帧率、缩放和隐藏/显示面板。
+- **设备与前台信息**：型号、系统版本、Android 版本/API/ABI、屏幕分辨率，以及当前正在前台的应用和 Activity。
+- **AI 操作信息流**：每次 `android_*` 调用做了什么、成功还是失败、对应截图缩略图，可展开查看 UI 树、logcat、shell 输出等详情。
+- **只读观察设计**：面板不提供手动点按/滑动按钮，避免和 AI 或你本人操作打架；要操作手机就让 AI 调工具，或者直接用手点手机。
+
+## 适合谁
+
+- 用 AI 辅助开发安卓 App，想让它在**真机**上安装、打开、点一遍并验证改动的开发者；
+- 想把重复的真机检查（安装→登录→点路径→截图→抓日志）交给 AI 自动跑的人；
+- 手机通过 USB 连在电脑上，想一边看实时画面一边让 AI 帮忙排查界面或日志问题的人。
+
+> 插件不修改你的安卓项目源码，也不需要 root。已实机验证机型：小米 MIX 2S（Android 10 / MIUI 12.5）；其他机型依赖自动探测，具体边界和已知限制见 [docs/DETAIL.md](docs/DETAIL.md)。零第三方运行时依赖（仅内置最小 `zod` 运行时）。
+
+## 更多技术细节
+
+- **投屏链路**：优先使用本机 QtScrcpy 4.2.1 自带的 `scrcpy-server`（协议 4.1）+ `adb`，Host 通过 DSH `webServer.registerUpgrade` 转发 H.264，Client 用 WebCodecs 解码到 canvas（`desynchronized`、优先硬件解码、`optimizeForLatency`）；失败时明确回退到截图轮询。
 - **中文输入**：实时投屏已连接时经 scrcpy 写入设备剪贴板并触发粘贴（会覆盖手机剪贴板）；未连接时仅支持 ASCII `adb input text`。
 - **兼容性**：自动探测 ROM（MIUI/HyperOS/EMUI/ColorOS/OriginOS/One UI/AOSP），深色模式、旋转、前台识别均采用多策略链并按设备缓存结果；全部无效时如实报告。
 - **轻量低延迟**：视频帧不做多余整帧拷贝；无观看者时不累积 GOP 缓存也不编码协议包；WebSocket 头与负载分写；前景检测优先只跑最轻的 `dumpsys window`，失败才回退 `dumpsys activity`。
