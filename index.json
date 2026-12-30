@@ -12,8 +12,8 @@
         "zh": "安卓真机观察台"
       },
       "description": {
-        "en": "Android real-device tools and a native read-only scrcpy mirror panel for DeepSeek Harness 0.4+",
-        "zh": "面向 DeepSeek Harness 0.4+ 的安卓真机 Agent 工具与原生只读 scrcpy 实时投屏观察台"
+        "en": "Let AI operate a USB-connected Android phone for real-device testing: install/launch apps, tap, swipe, type, screenshot, inspect UI hierarchy and logcat, with a live read-only mirror in DSH.",
+        "zh": "让 AI 操作 USB 连接的安卓真机做测试：安装/打开应用、点击滑动、打字、截图、看 UI 控件树和日志，DSH 右侧实时查看手机画面"
       },
       "icon": "icon.svg",
       "author": "wsygdsb297888",
@@ -28,7 +28,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wsygdsb297888/dsh-android-device",
-            "commit": "08442c395fdcdd796b4bd8fdc8ee79127fbbb71d"
+            "commit": "05af98f78abd0a6a5574f3731b87a904a7aeca5e"
           },
           "engines": {
             "dsh": "^0.4.0-rc.1"
